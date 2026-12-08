@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Voyara: book your next trip</title>
+  <meta name="description" content="Voyara is a demo travel booking platform built with JavaScript, Express and MySQL.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23082a3a'/><path d='M7 9l9 15 9-15' fill='none' stroke='%23ffc845' stroke-width='4'/></svg>">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <a class="logo" href="#/">Voyara</a>
+    <nav aria-label="Main">
+      <a href="#/" data-scroll="explore">Explore</a>
+      <a href="#/" data-scroll="atlas">Map</a>
+      <a href="#/trips">My trips</a>
+      <a href="#/admin" id="adminLink" hidden>Admin</a>
+    </nav>
+    <div class="nav-actions">
+      <select id="currency" aria-label="Currency"><option>INR</option></select>
+      <button class="btn small" id="authButton">Sign in</button>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="slides" id="slides" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <h1>Pick a place.<br>We'll hold your seat.</h1>
+          <p>Compare trips, check the weather there right now, and book in under a minute.</p>
+          <form class="search" id="searchForm" role="search">
+            <input id="searchInput" type="search" placeholder="Try “Japan” or “Bali”" aria-label="Search destinations" autocomplete="off" maxlength="60">
+            <button class="btn sun">Search trips</button>
+          </form>
+        </div>
+        <div class="board" aria-label="Featured departures">
+          <div class="board-head"><span>Departures</span><span id="clock"></span></div>
+          <ul id="board"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="explore">
+      <div class="section-head">
+        <h2>Where to next?</h2>
+        <p id="resultCount" aria-live="polite"></p>
+      </div>
+      <div class="filters">
+        <div class="chips" id="chips" role="group" aria-label="Trip type"></div>
+        <label class="range">Up to <output id="priceOut"></output>
+          <input type="range" id="price" min="15000" max="250000" step="5000" value="250000">
+        </label>
+        <select id="sort" aria-label="Sort trips">
+          <option value="popular">Top rated</option>
+          <option value="price_asc">Price: low to high</option>
+          <option value="price_desc">Price: high to low</option>
+          <option value="duration">Shortest first</option>
+        </select>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div class="pager" id="pager"></div>
+    </section>
+
+    <section class="moods" aria-labelledby="moodsTitle">
+      <h2 id="moodsTitle">Travel by mood</h2>
+      <div class="rail" id="rail"></div>
+    </section>
+
+    <section class="section steps">
+      <h2>From daydream to boarding pass</h2>
+      <ol>
+        <li><b>1</b><h3>Find your trip</h3><p>Filter by mood and budget, then check live weather and the map.</p></li>
+        <li><b>2</b><h3>Choose a date</h3><p>See the seats left on that date. The price is worked out on the server.</p></li>
+        <li><b>3</b><h3>Get your pass</h3><p>Change, cancel or review your trip any time from My trips.</p></li>
+      </ol>
+    </section>
+
+    <section class="atlas" id="atlas">
+      <h2>Every trip on one map</h2>
+      <div id="worldMap" class="map"></div>
+    </section>
+  </main>
+
+  <main id="page" class="page" hidden></main>
+
+  <footer>
+    <span class="logo">Voyara</span>
+    <p>A portfolio demo. No real bookings or payments are made.</p>
+    <p>Weather: Open-Meteo. Rates: <a href="https://www.exchangerate-api.com" rel="noopener" target="_blank">ExchangeRate-API</a>. Photos: Wikipedia. Maps: OpenStreetMap.</p>
+  </footer>
+
+  <dialog id="tripDialog" class="drawer" aria-label="Trip details"></dialog>
+  <dialog id="modal" class="modal" aria-label="Form"></dialog>
+  <div id="toasts" aria-live="polite"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>
